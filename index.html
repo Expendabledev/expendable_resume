@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soyege Adewale Boluwatife - Full Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2pdf library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+        
+        .resume-container {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #fb9039 0%, #e57c1f 100%);
+            color: white;
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: #fb9039;
+        }
+        
+        .skill-bar {
+            background-color: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 8px;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #fb9039 0%, #e57c1f 100%);
+        }
+        
+        .tech-tag {
+            display: inline-block;
+            background-color: #f8fafc;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin: 4px;
+            font-size: 0.85rem;
+            border: 1px solid #e2e8f0;
+            color: #4b5563;
+        }
+        
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fb9039 0%, #e57c1f 100%);
+            color: white;
+            border-radius: 50%;
+        }
+        
+        .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            background: white;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .company {
+            color: #fb9039;
+            font-weight: 500;
+        }
+        
+        .download-buttons {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .download-btn {
+            background: linear-gradient(135deg, #fb9039 0%, #e57c1f 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+        }
+        
+        .download-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .loading {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @media print {
+            .download-buttons {
+                display: none;
+            }
+            
+            body {
+                background-color: white;
+            }
+            
+            .resume-container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .project-card:hover {
+                transform: none;
+                box-shadow: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .download-buttons {
+                bottom: 10px;
+                right: 10px;
+            }
+            
+            .download-btn {
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 py-8 px-4">
+    <!-- Download Buttons -->
+    <div class="download-buttons">
+        <button id="download-pdf-btn" class="download-btn">
+            <i class="fas fa-download"></i>
+            <span>Download PDF</span>
+        </button>
+        <button id="print-btn" class="download-btn">
+            <i class="fas fa-print"></i>
+            <span>Print</span>
+        </button>
+    </div>
+    
+    <div class="max-w-4xl mx-auto resume-container bg-white" id="resume">
+        <!-- Header Section -->
+        <div class="header p-8">
+            <h1 class="text-4xl font-bold">Soyege Adewale Boluwatife</h1>
+            <h2 class="text-2xl font-semibold mt-2">Full Stack Web Developer</h2>
+            <p class="mt-4 max-w-2xl">Passionate full stack developer with expertise in building responsive, user-friendly web applications using modern technologies and frameworks. Strong problem-solving skills with a focus on clean, efficient code.</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8 p-8">
+            <!-- Left Column -->
+            <div class="md:col-span-2">
+                <!-- Experience Section -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold section-title">Work Experience</h3>
+                    
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold">Senior Full Stack Developer</h4>
+                        <p class="company">Devgram Inc. | Jan 2024 - Present</p>
+                        <ul class="list-disc pl-5 mt-2 space-y-2">
+                            <li>Developed and maintained full-stack web applications using PHP, Python, and JavaScript</li>
+                            <li>Implemented responsive UI designs with HTML, CSS, Tailwind, and Bootstrap</li>
+                            <li>Led a team of 4 developers to deliver projects 20% faster than estimated timelines</li>
+                            <li>Integrated RESTful APIs and third-party services to enhance application functionality</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold">Web Developer Tutor</h4>
+                        <p class="company">Devgram | Oct 2022 - Dec 2023</p>
+                        <ul class="list-disc pl-5 mt-2 space-y-2">
+                            <li>Built responsive e-commerce websites using PHP, JavaScript, and MySQL</li>
+                            <li>Created custom WordPress themes and plugins for client websites</li>
+                            <li>Optimized website performance, resulting in 40% faster load times</li>
+                            <li>Collaborated with designers to implement pixel-perfect front-end interfaces</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Projects Section -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold section-title">Projects</h3>
+                    
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="project-card p-4">
+                            <h4 class="text-lg font-semibold">E-Commerce Platform</h4>
+                            <p class="text-sm text-gray-600">A full-featured online store with payment integration and inventory management</p>
+                            <div class="mt-2">
+                                <span class="tech-tag">PHP</span>
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">Bootstrap</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card p-4">
+                            <h4 class="text-lg font-semibold">Task Management App</h4>
+                            <p class="text-sm text-gray-600">A collaborative project management tool with real-time updates and team collaboration features</p>
+                            <div class="mt-2">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">HTML/CSS</span>
+                                <span class="tech-tag">Tailwind</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card p-4">
+                            <h4 class="text-lg font-semibold">Robotic Calculator App</h4>
+                            <p class="text-sm text-gray-600">An interactive calculator with voice commands and advanced mathematical functions</p>
+                            <div class="mt-2">
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">HTML/CSS</span>
+                                <span class="tech-tag">Tailwind</span>
+                            </div>
+                        </div>
+
+                        <div class="project-card p-4">
+                            <h4 class="text-lg font-semibold">Academic Student Advising System</h4>
+                            <p class="text-sm text-gray-600">A comprehensive system for managing student academic progress and advisor assignments</p>
+                            <div class="mt-2">
+                                <span class="tech-tag">PHP</span>
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">HTML/CSS</span>
+                                <span class="tech-tag">Tailwind</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card p-4">
+                            <h4 class="text-lg font-semibold">Digital Medical Record System</h4>
+                            <p class="text-sm text-gray-600">A secure platform for managing patient records with role-based access control</p>
+                            <div class="mt-2">
+                                <span class="tech-tag">PHP</span>
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">HTML/CSS</span>
+                                <span class="tech-tag">Tailwind</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column -->
+            <div class="space-y-8">
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-xl font-semibold section-title">Contact</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="contact-icon mr-3">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm">adewalebolu276@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="contact-icon mr-3">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm">+234 8105943780<br>+234 9012822519</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="contact-icon mr-3">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm">Lagos, Nigeria</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="contact-icon mr-3">
+                                <i class="fab fa-linkedin-in"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm">in/expendablecodes</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="contact-icon mr-3">
+                                <i class="fab fa-github"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm">github.com/Expendabledev</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Skills -->
+                <div>
+                    <h3 class="text-xl font-semibold section-title">Technical Skills</h3>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <p class="font-medium">PHP & Laravel</p>
+                            <div class="skill-bar">
+                                <div class="skill-progress w-4/5"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <p class="font-medium">Python & Django</p>
+                            <div class="skill-bar">
+                                <div class="skill-progress w-3/4"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <p class="font-medium">JavaScript & React</p>
+                            <div class="skill-bar">
+                                <div class="skill-progress w-4/5"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <p class="font-medium">HTML5 & CSS3</p>
+                            <div class="skill-bar">
+                                <div class="skill-progress w-full"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <p class="font-medium">Tailwind CSS</p>
+                            <div class="skill-bar">
+                                <div class="skill-progress w-4/5"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <p class="font-medium">Bootstrap</p>
+                            <div class="skill-bar">
+                                <div class="skill-progress w-full"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <p class="font-medium">MySQL & MongoDB</p>
+                            <div class="skill-bar">
+                                <div class="skill-progress w-3/4"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Education -->
+                <div>
+                    <h3 class="text-xl font-semibold section-title">Education</h3>
+                    
+                    <div>
+                        <h4 class="font-semibold">B.Tech. Information System Science</h4>
+                        <p class="company">Ladoke Akintola University of Technology</p>
+                        <p class="text-sm">2022 - Present</p>
+                        <p class="text-sm mt-1">Current GPA: 4.5/5.0</p>
+                    </div>
+                </div>
+                
+                <!-- Certifications -->
+                <div>
+                    <h3 class="text-xl font-semibold section-title">Certifications</h3>
+                    
+                    <div class="space-y-2">
+                        <div>
+                            <p class="font-medium">Full Stack Web Development</p>
+                            <p class="text-sm company">Udemy</p>
+                        </div>
+                        <div>
+                            <p class="font-medium">JavaScript Algorithms & Data Structures</p>
+                            <p class="text-sm company">Udemy</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Languages -->
+                <div>
+                    <h3 class="text-xl font-semibold section-title">Languages</h3>
+                    
+                    <div class="space-y-2">
+                        <div>
+                            <p class="font-medium">English <span class="text-sm font-normal">(Fluent)</span></p>
+                            <div class="skill-bar">
+                                <div class="skill-progress w-full"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <p class="font-medium">Yoruba <span class="text-sm font-normal">(Native)</span></p>
+                            <div class="skill-bar">
+                                <div class="skill-progress w-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // PDF Download functionality
+        document.getElementById('download-pdf-btn').addEventListener('click', function() {
+            const btn = this;
+            const icon = btn.querySelector('i');
+            const text = btn.querySelector('span');
+            
+            // Show loading state
+            btn.disabled = true;
+            icon.className = 'fas fa-spinner loading';
+            text.textContent = 'Generating...';
+            
+            // Get the resume element
+            const resume = document.getElementById('resume');
+            
+            // Options for html2pdf with better settings
+            const options = {
+                margin: 10,
+                filename: 'Soyege_Adewale_Boluwatife_Resume.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { 
+                    scale: 2,
+                    useCORS: true,
+                    letterRendering: true
+                },
+                jsPDF: { 
+                    unit: 'mm', 
+                    format: 'a4', 
+                    orientation: 'portrait'
+                }
+            };
+            
+            // Generate PDF
+            html2pdf().set(options).from(resume).save().then(() => {
+                // Reset button state
+                btn.disabled = false;
+                icon.className = 'fas fa-download';
+                text.textContent = 'Download PDF';
+            }).catch(() => {
+                // Reset button state on error
+                btn.disabled = false;
+                icon.className = 'fas fa-download';
+                text.textContent = 'Download PDF';
+                alert('Error generating PDF. Please try again.');
+            });
+        });
+        
+        // Print functionality
+        document.getElementById('print-btn').addEventListener('click', function() {
+            window.print();
+        });
+    </script>
+</body>
+</html>
